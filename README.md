@@ -1,8 +1,8 @@
-# lamadreik-potfolio
+# lamadreik-portfolio
 
 Professional portfolio of **Lama Ghassan Dreik**, BBA in Business Management undergraduate at Notre Dame University (NDU), Lebanon.
 
-Static site (HTML, CSS, JavaScript) hosted on GitHub Pages.
+Static site (HTML, CSS, JavaScript) hosted on GitHub Pages: https://lamadreik.github.io/lamadreik-portfolio/
 
 ## Structure
 
