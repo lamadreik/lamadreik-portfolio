@@ -9,7 +9,7 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages.
 - `index.html` – the full portfolio (single page with table of contents)
 - `css/style.css` – styles
 - `js/main.js` – menu, slide viewer, certificate lightbox
-- `assets/docs/` – CV, cover letter, reflection report and presentation (PDF)
+- `assets/docs/` – CV, cover letter, reflection report, job shadowing record and presentation (PDF)
 - `assets/img/` – headshot and document page previews
 - `assets/slides/` – presentation slides as images
 - `assets/video/` – video resume and course video
