@@ -20,13 +20,33 @@
   // ---------- Active nav link while scrolling ----------
   var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var topbar = document.querySelector('.topbar');
+  var tops = [];
+  var lastActive = null;
+  var ticking = false;
+  function measure() {
+    tops = sections.map(function (s) { return s ? s.getBoundingClientRect().top + window.scrollY : Infinity; });
+  }
   function setActive() {
+    ticking = false;
     var y = window.scrollY + 120;
     var current = -1;
-    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
-    links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    tops.forEach(function (t, i) { if (t <= y) current = i; });
+    if (current !== lastActive) {
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+      lastActive = current;
+    }
+    topbar.classList.toggle('is-scrolled', window.scrollY > 4);
   }
-  window.addEventListener('scroll', setActive, { passive: true });
+  // Batch scroll work into one update per frame and avoid layout reads while scrolling
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(setActive); }
+  }, { passive: true });
+  window.addEventListener('resize', function () { measure(); setActive(); });
+  window.addEventListener('load', function () { measure(); setActive(); });
+  // Lazy images change the page height: re-measure when that happens
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+  measure();
   setActive();
 
   // ---------- Reveal on scroll ----------
