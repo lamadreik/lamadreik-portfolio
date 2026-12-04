@@ -283,6 +283,15 @@ td strong { color: var(--navy); }
   border: 0; background: #fff; color: var(--navy); font-size: 1.8rem; line-height: 1; cursor: pointer;
 }
 
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 210;
+  max-width: calc(100% - 32px); padding: 12px 20px; border-radius: 999px;
+  background: var(--navy); color: #fff; font-size: .92rem; font-weight: 500;
+  box-shadow: 0 10px 30px rgba(12, 20, 36, .3); overflow-wrap: anywhere; text-align: center;
+}
+.toast[hidden] { display: none; }
+
 /* ---------- Footer ---------- */
 .footer { background: var(--navy); color: #AFC0D4; padding: 44px 0; font-size: .92rem; }
 .footer p { margin: 0 0 4px; }

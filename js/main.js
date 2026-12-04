@@ -95,6 +95,38 @@
     });
   });
 
+  // ---------- Email links ----------
+  // mailto: does nothing on devices without a default mail app,
+  // so also copy the address and confirm it on screen.
+  var toast = document.querySelector('.toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 3500);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var address = a.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+      copyText(address).then(function () {
+        showToast('Email address copied: ' + address);
+      }, function () {
+        showToast('Email: ' + address);
+      });
+    });
+  });
+
   // ---------- Certificate lightbox ----------
   var box = document.querySelector('.lightbox');
   var boxImg = box.querySelector('img');
