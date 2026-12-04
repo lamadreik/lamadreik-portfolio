@@ -111,7 +111,7 @@
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
-  document.querySelectorAll('.cert__img').forEach(function (btn) {
+  document.querySelectorAll('[data-full]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       openBox(btn.getAttribute('data-full'), btn.querySelector('img').alt);
     });
