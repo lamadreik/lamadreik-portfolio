@@ -66,7 +66,7 @@ lamadreik-portfolio/
 The editable originals (Word files, PowerPoint, full-size photos and videos) live next to the repo in `../source/`. They are kept out of git so the repo stays small:
 
 ```
-Lama Potfolio/
+Lama/
 ├─ lamadreik-portfolio/   ← this repo
 └─ source/
    ├─ documents/          .docx / .pptx originals
